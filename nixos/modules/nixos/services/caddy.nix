@@ -87,6 +87,13 @@
               encode gzip
             '';
 
+            "http://sopra.${domain}:8080".extraConfig = ''
+              bind 127.0.0.1
+              root * /var/www/sopra
+              file_server
+              encode gzip
+            '';
+
             # private services
             "*.${privateServicesDomain}".extraConfig = ''
               tls {
