@@ -37,3 +37,9 @@ creation_rules:
     - age:
       - *admin
       - *host_bwcloud
+  - path_regex: secrets/uni-vpn.yaml$
+    key_groups:
+    - age:
+      - *admin
+      - *host_framework_laptop
+      - *host_pc

@@ -14,6 +14,7 @@
     ../../modules/nixos/development.nix
     ../../modules/nixos/ai-tools.nix
     ../../modules/nixos/gnupg.nix
+    ../../modules/nixos/openconnect-cisco-anyconnect-vpn.nix
     ../../modules/nixos/services/onedrive-rclone.nix
   ];
 
@@ -74,6 +75,17 @@
 
     # legacy 580 for NVIDIA GTX 1050 TI
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+  };
+
+  # uni vpn
+  sops.secrets = {
+    "uni-vpn/username".sopsFile = ../../secrets/uni-vpn.yaml;
+  };
+  openconnect-cisco-anyconnect-vpn = {
+    enable = true;
+    vpnName = "uni-ulm-vpn";
+    vpnDomain = "vpn.uni-ulm.de";
+    usernameFile = config.sops.secrets."uni-vpn/username".path;
   };
 
   # This value determines the NixOS release from which the default

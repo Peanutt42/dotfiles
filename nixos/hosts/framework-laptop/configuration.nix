@@ -23,6 +23,7 @@
     ../../modules/nixos/gnupg.nix
     ../../modules/nixos/eduroam
     ../../modules/nixos/services/onedrive-rclone.nix
+    ../../modules/nixos/openconnect-cisco-anyconnect-vpn.nix
     ../../users/presentation/nixos.nix
   ];
 
@@ -120,6 +121,16 @@
     radiusFile = config.sops.secrets."eduroam/radius".path;
     identityFile = config.sops.secrets."eduroam/identity".path;
     passwordFile = config.sops.secrets."eduroam/password".path;
+  };
+
+  sops.secrets = {
+    "uni-vpn/username".sopsFile = ../../secrets/uni-vpn.yaml;
+  };
+  openconnect-cisco-anyconnect-vpn = {
+    enable = true;
+    vpnName = "uni-ulm-vpn";
+    vpnDomain = "vpn.uni-ulm.de";
+    usernameFile = config.sops.secrets."uni-vpn/username".path;
   };
 
   # This value determines the NixOS release from which the default

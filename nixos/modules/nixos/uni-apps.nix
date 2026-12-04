@@ -31,11 +31,6 @@
     blender
 
     wireshark # gui
-
-    # cisco anyconnect vpn: uni-ulm
-    openconnect
-    networkmanager-openconnect
-    gp-saml-gui
   ];
 
   # configures wireshark-cli, the cli, not the qt gui
