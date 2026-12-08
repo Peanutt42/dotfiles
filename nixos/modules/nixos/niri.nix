@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   services.displayManager.defaultSession = "niri";
@@ -10,7 +10,7 @@
     playerctl # for play/pause/prev/next etc. audio controls
     libqalculate # for calculator plugin
     pulseaudioFull # mainly for bluetooth audio codec
-    oniri # forked, see flake inputs
+    inputs.oniri.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # make Chromium and Electron apps use Wayland

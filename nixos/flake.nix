@@ -47,7 +47,7 @@
     };
 
     oniri = {
-      url = "github:Peanutt42/oniri/feat/nix-flake";
+      url = "github:Antiz96/oniri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -90,7 +90,6 @@
               tmux-fork-overlay
               inputs.git_progress_sync.overlays.default
               inputs.tmux-sessionizer.overlays.default
-              inputs.oniri.overlays.default
             ];
           };
           modules = [
