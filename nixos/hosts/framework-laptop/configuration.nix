@@ -17,13 +17,13 @@
     ../../modules/nixos/apps.nix
     ../../modules/nixos/gui-apps.nix
     ../../modules/nixos/uni-apps.nix
+    ../../modules/nixos/uni-vpn.nix
     ../../modules/nixos/flatpak.nix
     ../../modules/nixos/development.nix
     ../../modules/nixos/ai-tools.nix
     ../../modules/nixos/gnupg.nix
     ../../modules/nixos/eduroam
     ../../modules/nixos/services/onedrive-rclone.nix
-    ../../modules/nixos/openconnect-cisco-anyconnect-vpn.nix
     ../../users/presentation/nixos.nix
   ];
 
@@ -123,15 +123,7 @@
     passwordFile = config.sops.secrets."eduroam/password".path;
   };
 
-  sops.secrets = {
-    "uni-vpn/username".sopsFile = ../../secrets/uni-vpn.yaml;
-  };
-  openconnect-cisco-anyconnect-vpn = {
-    enable = true;
-    vpnName = "uni-ulm-vpn";
-    vpnDomain = "vpn.uni-ulm.de";
-    usernameFile = config.sops.secrets."uni-vpn/username".path;
-  };
+  uni-vpn.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
